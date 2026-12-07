@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Insert title here</title>
+</head>
+
+<body>
+	<!--コメント部分-->
+	<div th:fragment="commentSection">
+		<h3>コメント一覧</h3>
+
+		<!--コメントがない場合-->
+		<p th:if="${#lists.isEmpty(comments)}">
+			まだコメントはありません
+		</p>
+
+		<!--コメント一覧-->
+		<div th:each="comment:${comments}" style="background-color:white;
+		padding:20px;
+		margin-bottom:15px;
+		border-radius:10px;
+		box-shadow:0 4px 10px rgba(0,0,0,0.08);">
+			<p>
+				投稿者:
+				<span th:text="${comment.username}"></span>
+			</p>
+			<p>
+				投稿日：
+				<span th:text="${comment.createdAt}"></span>
+			</p>
+			<p th:text="${comment.comment}" style="white-space:pre-wrap; overflow-wrap:anywhere;"></p>
+		</div>
+
+
+		<!--ログイン済みの場合のみ表示-->
+		<div th:if="${isLoggedIn}">
+
+
+			<h3>コメントを投稿</h3>
+
+			<!--エラーメッセージ-->
+			<p th:if="${commentError}" th:text="${commentError}" style="color:red;"></p>
+
+			<form th:action="@{/comment/create}" method="post">
+				<!-- 投稿ID -->
+				<input type="hidden" name="postid" th:value="${post.postId}">
+
+				<!-- コメント本文 -->
+				<textarea name="comment" rows="6" cols="50" style="resize: vertical;" required
+					placeholder="コメントを入力してください" th:text="${inputComment}"></textarea>
+					
+				<input type="submit" value="コメント投稿">
+			</form>
+		</div>
+	</div>
+
+</body>
+
+</html>

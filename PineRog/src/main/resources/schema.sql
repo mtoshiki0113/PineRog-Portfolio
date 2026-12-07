@@ -1,0 +1,53 @@
+-- テーブルが存在したら作成しない
+-- テーブルの作成、イメージ画像は無しでもおk
+
+-- userテーブル
+CREATE TABLE IF NOT EXISTS users(
+	id SERIAL PRIMARY KEY,
+	username VARCHAR(24)NOT NULL UNIQUE,
+	password VARCHAR(255)NOT NULL,
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+--POST テーブル
+CREATE TABLE IF NOT EXISTS post(
+	postid SERIAL PRIMARY KEY,
+	id INTEGER NOT NULL,
+	title VARCHAR(40)NOT NULL,
+	text VARCHAR(200),
+	area VARCHAR(50),
+	genre VARCHAR(50),
+	shop VARCHAR(50),
+	evaluation INTEGER NOT NULL CHECK(evaluation BETWEEN 1 AND 5),--評価！！！！！！！！
+	image_url VARCHAR(500),
+--	like_count INTEGER NOT NULL,
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	update_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	
+	FOREIGN KEY(id)
+	REFERENCES users(id)
+);
+
+--comment テーブル
+CREATE TABLE IF NOT EXISTS comment(
+	commentid SERIAL PRIMARY KEY,
+	id INTEGER NOT NULL,
+	postid INTEGER NOT NULL,
+	comment VARCHAR(200) NOT NULL,
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	update_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	
+	FOREIGN KEY(id)
+	REFERENCES users(id),
+	FOREIGN KEY(postid)
+	REFERENCES post(postid)
+	ON DELETE CASCADE--投稿が削除されると対応したコメントも削除
+);
+
+---- like テーブル
+--CREATE TABLE IF NOT EXISTS like(
+--	id SERIAL PRIMARY KEY,
+--	likeid INTEGER NOT NULL,
+--	recipeid INTEGER NOT NULL
+--);
+

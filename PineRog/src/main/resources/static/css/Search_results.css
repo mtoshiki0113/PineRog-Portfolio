@@ -1,0 +1,257 @@
+@charset "UTF-8";
+
+/*===============================================
+　　画面全体
+===============================================*/
+
+body {
+	margin: 0;
+	padding: 0;
+	background-color: #F5F5DC;
+	color: #29445e;
+	font-family: "Meiryo", "Yu Gothic", sans-serif;
+	font-size: 14px;
+}
+
+.container {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 20px;
+	box-sizing: border-box;
+}
+
+/*================================================
+   検索結果一覧タイトル
+================================================*/
+
+.results-area h2 {
+	font-size: 21px;
+	color: #29445e;
+	margin: 15px 0 8px;
+}
+
+/*************************************************
+　　検索全体
+================================================*/
+
+.condition-area {
+	margin: 10px 0 20px;
+	padding: 12px 18px;
+	background-color: #f5f8fa;
+	border-radius: 8px;
+}
+
+.condition-area h3 {
+	font-size: 15px;
+	margin: 0 0 8px;
+}
+
+.condition-area p {
+	display: inline-block;
+	margin: 4px 15px 4px 0;
+	font-size: 15px;
+	color: #687989;
+}
+
+.condition-area span {
+	color: #29445e;
+	font-weight: bold;
+}
+
+/*================================================
+   検索結果一覧
+================================================*/
+
+.results-area {
+	margin-top: 20px;
+}
+
+.results-table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0 12px;
+	table-layout: fixed;
+}
+
+/*見出し*/
+
+.results-table thead th {
+	padding: 10px 8px;
+	color: #29445e;
+	font-size: 13px;
+	text-align: left;
+	background-color: #f1f5f8;
+	border-bottom: 1px solid #d9e0e6;
+}
+
+/*検索結果のカード*/
+
+.results-table tbody tr {
+	background-color: #ffffff;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+	transition: box-shadow 0.2s;
+}
+
+.results-table tbody tr:hover {
+	box-shadow: 0 4px 9px rgba(0, 0, 0, 0.2);
+}
+
+.results-table tbody td {
+	padding: 18px 10px;
+	font-size: 12px;
+	border-top: 1px solid #dce2e7;
+	border-bottom: 1px solid #dce2e7;
+	vertical-align: middle;
+}
+
+/* 各列の幅を指定 */
+.results-table th:nth-child(1) {
+	width: 22%;
+}
+
+.results-table th:nth-child(2) {
+	width: 28%;
+}
+
+.results-table th:nth-child(3) {
+	width: 7%;
+}
+
+.results-table th:nth-child(4) {
+	width: 13%;
+}
+
+.results-table th:nth-child(5) {
+	width: 13%;
+}
+
+.results-table th:nth-child(6) {
+	width: 5%;
+}
+
+.results-table th:nth-child(7) {
+	width: 12%;
+}
+
+/* 文字のはみ出し防止 */
+.results-table th,
+.results-table td {
+	overflow-wrap: anywhere;
+	box-sizing: border-box;
+}
+
+/*カードの左端*/
+.results-table tbody td:first-child {
+	border-left: 1px solid #dce2e7;
+	border-radius: 12px 0 0 12px;
+	font-weight: bold;
+	color: #29445e;
+}
+
+/*カードの右端*/
+.results-table tbody td:last-child {
+	border-right: 1px solid #dce2e7;
+	border-radius: 0 12px 12px 0;
+}
+
+/*==========================================
+    詳細ボタン
+===========================================*/
+
+.detail-button {
+	padding: 9px 20px;
+	border: none;
+	border-radius: 6px;
+	background-color: #477eaf;
+	color: #ffffff;
+	font-size: 12px;
+	font-weight: bold;
+	cursor: pointer;
+	white-space: nowrap;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.detail-button:hover {
+	background-color: #315f89;
+}
+
+/*==================================================
+   検索結果0件
+==================================================*/
+
+.results-area>p {
+	margin: 20px 0;
+	padding: 15px;
+	color: #687989;
+	background-color: #f5f8fa;
+	border-radius: 8px;
+}
+
+/*====================================================
+   トップ画面に戻る
+=====================================================*/
+
+.back-link {
+	display: inline-block;
+	margin-top: 20px;
+	padding: 9px 18px;
+	border: 1px solid #d0d8df;
+	border-radius: 6px;
+	color: #29445e;
+	background-color: #ffffff;
+	text-decoration: none;
+	font-size: 12px;
+	font-weight: bold;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.back-link:hover {
+	background-color: #edf3f7;
+}
+
+/*タイトルと画像を横並びにする*/
+.title-cell {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+
+/*検索結果の画像*/
+.result-image {
+	width: 80px;
+	height: 60px;
+	object-fit: cover;
+	border-radius: 6px;
+	flex-shrink: 0;
+}
+
+/* ウィンドウの横幅が狭い場合 */
+@media (max-width: 1000px) {
+
+    .container {
+        padding: 10px;
+    }
+
+    .results-table thead th,
+    .results-table tbody td {
+        padding: 8px 4px;
+        font-size: 11px;
+    }
+
+    .result-image {
+        width: 50px;
+        height: 40px;
+    }
+
+    .detail-button {
+        padding: 6px 4px;
+        font-size: 10px;
+        white-space: normal;
+    }
+
+    .title-cell {
+        gap: 5px;
+        flex-direction: column;
+    }
+}

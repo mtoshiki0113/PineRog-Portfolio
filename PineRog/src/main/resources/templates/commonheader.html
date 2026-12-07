@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://thymeleaf.org" xmlns:sec="http://thymeleaf.org/extras/spring-security">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>JSなしハンバーガーメニュー</title>
+
+
+</head>
+
+<body>
+
+	<div class="menu-wrapper" th:fragment="header">
+
+		<style>
+			.menu-wrapper {
+				height: 110px;
+				position: relative;
+				width: 100%;
+				margin: 0;
+				margin-bottom: 20px;
+				padding: 0;
+				background-color: #998169;
+				border-bottom: 6px solid #c5a059;
+				box-sizing: border-box;
+			}
+
+			body {
+				margin: 0;
+				padding: 0;
+				}
+				.menu-icon {
+					width: 40px;
+					height: 30px;
+					position: absolute;
+					/* ← fixedにして常に右上固定 */
+					top: 20px;
+					right: 20px;
+					cursor: pointer;
+					z-index: 3;
+					display: inline-block;
+				}
+
+				.top-icon {
+					width: 80px;
+					height: 30px;
+					position: absolute;
+					/* ← fixedにして常に左上固定 */
+					top: 20px;
+					left: 20px;
+					cursor: pointer;
+					z-index: 3;
+					display: inline-block;
+				}
+
+				.top-icon img {
+					width: 100%;
+					height: auto;
+				}
+
+				.menu-icon span {
+					display: block;
+					height: 4px;
+					margin: 6px 0;
+					background: #333;
+					border-radius: 2px;
+					transition: 0.4s;
+				}
+
+				/* ハンバーガーがXに変形 */
+				#menu-toggle:checked+.menu-icon span:nth-child(1) {
+					transform: translateY(10px) rotate(45deg);
+				}
+
+				#menu-toggle:checked+.menu-icon span:nth-child(2) {
+					opacity: 0;
+				}
+
+				#menu-toggle:checked+.menu-icon span:nth-child(3) {
+					transform: translateY(-10px) rotate(-45deg);
+				}
+
+				/* オーバーレイ背景 */
+				.overlay {
+					position: fixed;
+					inset: 0;
+					background: rgba(0, 0, 0, 0.5);
+					opacity: 0;
+					pointer-events: none;
+					transition: 0.4s;
+					z-index: 1;
+				}
+
+				#menu-toggle:checked~.overlay {
+					opacity: 1;
+					pointer-events: auto;
+				}
+
+				/* メニュー本体（右から出す） */
+				.menu {
+					position: fixed;
+					top: 0;
+					right: -250px;
+					/* ← 初期位置を左へ */
+					width: 250px;
+					height: 100%;
+					background: #fff;
+					box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+					transition: right 0.4s ease;
+					z-index: 2;
+				}
+
+				#menu-toggle:checked~.menu {
+					right: 0;
+					/* ← 開いたときは右0へ */
+				}
+
+				.menu ul {
+					list-style: none;
+					padding: 60px 20px;
+				}
+
+				.menu li {
+					margin: 20px 0;
+				}
+
+				.menu a {
+					text-decoration: none;
+					color: #333;
+					font-size: 1.2rem;
+					transition: color 0.3s;
+				}
+
+				.menu a:hover {
+					color: #007bff;
+				}
+
+				/*ヘッダーロゴ*/
+				.header-logo {
+					position: absolute;
+					top: -8px;
+					left: 50%;
+					transform: translateX(-50%);
+				}
+
+				.header-logo img {
+					height: 140px;
+					width: auto;
+					display: block;
+				}
+			
+		</style>
+
+		<input type="checkbox" id="menu-toggle" hidden>
+
+		<label class="menu-icon" for="menu-toggle">
+			<span></span>
+			<span></span>
+			<span></span>
+		</label>
+
+		<!-- topのアイコンをgifを使う -->
+		<div>
+			<a class="top-icon" th:href="@{/top}">
+				<img th:src="@{/images/TOPicon.gif}" alt="top画像">
+			</a>
+		</div>
+
+		<!--ヘッダーロゴ-->
+		<div class="header-logo">
+			<img th:src="@{/images/logo.png}" alt="松ログ">
+		</div>
+
+		<nav class="menu">
+			<ul>
+				<!-- 共通メニュー -->
+				<li><a th:href="@{/top}">ホーム</a></li>
+
+				<!-- 未ログイン時のみ表示 -->
+				<li sec:authorize="!isAuthenticated()">
+					<a th:href="@{/users/userstop}">新規登録</a>
+				</li>
+				<li sec:authorize="!isAuthenticated()">
+					<a th:href="@{/users/logintop}">ログイン</a>
+				</li>
+
+				<!-- ログイン済み時のみ表示 -->
+				<li sec:authorize="isAuthenticated()">
+					<a th:href="@{/posts/create}">新規投稿</a>
+				</li>
+				<li sec:authorize="isAuthenticated()">
+					<a th:href="@{/mypage}">マイページ</a>
+				</li>
+				<li sec:authorize="isAuthenticated()">
+					<form th:action="@{/logout}" method="post">
+						<button type="submit">ログアウト</button>
+					</form>
+				</li>
+
+
+			</ul>
+		</nav>
+
+
+	</div>
+</body>
+
+</html>

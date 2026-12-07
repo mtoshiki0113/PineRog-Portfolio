@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.pinerog.mapper.CommentMapper">
+
+	<!-- コメント登録 -->
+	<insert id="insert">
+		INSERT INTO comment (postid,id,comment)
+		VALUES (#{postid},#{id},#{comment})
+	</insert>
+
+	<!-- 投稿ごとのコメント一覧取得 -->
+	<select id="findByPostid"
+		resultType="com.example.pinerog.entity.Comment">
+		SELECT
+		c.commentid,
+		c.postid,
+		c.id,
+		c.comment,
+		c.created_at::date AS "createdAt",
+		c.update_at::date AS "updatedAt",
+		u.username
+		FROM comment c
+		JOIN users u
+		ON c.id = u.id
+		WHERE c.postid = #{postid}
+		ORDER BY c.created_at ASC, c.commentid ASC
+
+	</select>
+
+</mapper>

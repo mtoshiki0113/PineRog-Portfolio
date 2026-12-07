@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>検索結果一覧</title>
+
+	<!--CSSの読み込み-->
+	<link rel="stylesheet" th:href="@{/css/Search_results.css}">
+</head>
+
+<body>
+
+	<div th:replace="~{commonheader :: header}"></div>
+
+	<main class="container">
+
+		<!--検索条件の表示-->
+		<section class="condition-area">
+			<h3>検索条件</h3>
+
+			<p>検索キーワード：
+				<span th:text="${freeword}"></span>
+			</p>
+
+			<p>エリア：
+				<span th:text="${area=='' ? 'すべて':area}"></span>
+			</p>
+
+			<p>ジャンル：
+				<span th:text="${genre=='' ? 'すべて':genre}"></span>
+			</p>
+
+			<p>評価：
+				<span th:text="${rating=='' ? '指定なし':rating+'以上'}"></span>
+			</p>
+
+			<p>並び替え：
+				<span th:text="${evaluationSort == 'ASC' 
+				    ? '評価の低い順' 
+				    : (evaluationSort == 'DESC' 
+				        ? '評価の高い順' : '更新日時の新しい順')}">
+				</span>
+			</p>
+
+		</section>
+		<hr>
+
+		<section class="results-area">
+			<!--検索結果の一覧-->
+			<h2>検索結果一覧</h2>
+
+			<table class="results-table">
+
+				<thead>
+					<tr>
+						<th>タイトル</th>
+						<th>内容</th>
+						<th>エリア</th>
+						<th>ジャンル</th>
+						<th>店舗名</th>
+						<th>評価</th>
+						<th>詳細</th>
+					</tr>
+				</thead>
+
+				<tbody>
+					<tr th:each="post:${results}">
+
+						<!--画像とタイトル-->
+						<td class="title-cell">
+
+							<!--画像-->
+							<img th:if="${post['image_url']!=null and !post['image_url'].isEmpty()}"
+								th:src="@{${post['image_url']}}" alt="食レポ画像" class="result-image">
+
+							<!--タイトル-->
+
+							<span th:text="${post['title']}"></span>
+						</td>
+						<td th:text="${post['text']}"></td>
+						<td th:text="${post['area']}"></td>
+						<td th:text="${post['genre']}"></td>
+						<td th:text="${post['shop']}"></td>
+						<td th:text="${post['evaluation']}"></td>
+
+						<!--詳細画面へ移動-->
+						<td>
+							<form th:action="@{/posts/{id}(id=${post['postid']})}" method="get">
+								<button type="submit" class="detail-button">
+									詳細を見る
+								</button>
+							</form>
+
+						</td>
+
+					</tr>
+				</tbody>
+			</table>
+
+			<!--検索結果が0件の場合-->
+			<p th:if="${#lists.isEmpty(results)}">
+				該当する検索結果はありません。
+			</p>
+
+			<br>
+
+		</section>
+
+
+		<!--トップ画面に戻る-->
+		<a th:href="@{/top}" class="back-link">Top・検索画面に戻る</a>
+
+	</main>
+
+</body>
+
+</html>

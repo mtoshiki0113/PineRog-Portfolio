@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>PineRog - エラー</title>
+    <style>
+        body {
+            background-color: #F5F5DC;
+            font-family: sans-serif;
+            text-align: center;
+        }
+
+        .error-box {
+            max-width: 500px;
+            margin: 100px auto;
+            padding: 40px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            font-size: 60px;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #555;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+			border: none;
+			cursor: pointer;
+			font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="error-box">
+        <h1 th:text="${status}">413</h1>
+
+        <h2>画像の容量が大きすぎます</h2>
+
+        <p>アップロード可能な容量を超えています。</p>
+        <p>5MB以下の画像を選択してください。</p>
+
+		
+		
+        <a class="btn" th:href="@{/top}">TOP画面に戻る</a>
+    </div>
+
+</body>
+</html>

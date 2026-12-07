@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title th:text="${postForm.postId == 0 ? '松ログ投稿画面' : '松ログ編集画面'}">松ログ投稿画面</title>
+	<style>
+		body {
+			/*背景色*/
+			background-color: #F5F5DC;
+			font-family: sans-serif;
+			margin: 0;
+			padding: 30px 15px;
+			color: #333;
+		}
+
+		h1 {
+			text-align: center;
+			font-size: 24px;
+			margin-bottom: 20px;
+		}
+
+		/* フォーム全体の白いカード枠 */
+		.post-form {
+			max-width: 500px;
+			margin: 0 auto;
+			background-color: #ffffff;
+			padding: 30px;
+			border-radius: 10px;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+		}
+
+		/* 各項目のまとまり */
+		.form-group {
+			margin-bottom: 20px;
+		}
+
+		/* 項目名（タイトル、店舗名など） */
+		.form-label {
+			display: block;
+			font-weight: bold;
+			margin-bottom: 6px;
+		}
+
+		/* テキスト入力・プルダウン・本文欄の共通デザイン */
+		input[type="text"],
+		select,
+		textarea {
+			width: 100%;
+			padding: 10px;
+			border: 1px solid #ccc;
+			border-radius: 5px;
+			box-sizing: border-box;
+			font-size: 15px;
+		}
+
+		/* ボタンを並べるエリア */
+		.button-area {
+			text-align: center;
+			margin-top: 30px;
+		}
+
+		/* 送信ボタン */
+		.post-form button[type="submit"] {
+			background-color: #ff7f50;
+			/* オレンジ系（お好みで変更可） */
+			color: white;
+			border: none;
+			padding: 12px 35px;
+			font-size: 16px;
+			font-weight: bold;
+			border-radius: 5px;
+			cursor: pointer;
+			margin-right: 10px;
+		}
+
+		/* 取り消しボタン */
+		.post-form button[type="button"] {
+			background-color: #e0e0e0;
+			color: #333;
+			border: none;
+			padding: 12px 25px;
+			font-size: 16px;
+			border-radius: 5px;
+			cursor: pointer;
+		}
+	</style>
+</head>
+
+<body>
+	<div th:replace="~{commonheader :: header}"></div>
+
+	<h1 th:text="${postForm.postId == 0 ? '松ログ投稿画面' : '松ログ編集画面'}">松ログ投稿画面</h1>
+
+	<form class="post-form" th:action="@{${postForm.postId == 0 ? '/posts/create' : '/posts/edit'}}" th:object="${postForm}" method="post"
+		enctype="multipart/form-data">
+
+		<!-- 編集時のID保持用 -->
+		<input type="hidden" th:field="*{postId}">
+		<input type="hidden" th:field="*{image_url}">
+		<!-- 投稿の登録・更新失敗時のエラーメッセージ -->
+		<div th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}" style="color: red;">
+		</div>
+
+		<!-- 本文または画像のどちらかが必須のエラーメッセージ -->
+		<div th:if="${#fields.hasErrors('textOrImageValid')}" th:errors="*{textOrImageValid}" style="color: red;"></div>
+
+		<!-- タイトル -->
+		<div>
+			<label for="title">タイトル</label><br>
+			<input type="text" id="title" th:field="*{title}">
+			<div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color: red;"></div>
+		</div>
+
+		<!-- 店舗名 -->
+		<div>
+			<label for="shop">店舗名</label><br>
+			<input type="text" id="shop" th:field="*{shop}">
+			<div th:if="${#fields.hasErrors('shop')}" th:errors="*{shop}" style="color: red;"></div>
+		</div>
+
+		<!-- エリア -->
+		<div>
+			<label for="area">エリア</label><br>
+			<select id="area" th:field="*{area}">
+				<option value="">選択してください</option>
+				<option value="その他">その他</option>
+				<option value="北海道">北海道</option>
+				<option value="東北">東北</option>
+				<option value="関東">関東</option>
+				<option value="中部">中部</option>
+				<option value="近畿">近畿</option>
+				<option value="四国">四国</option>
+				<option value="中国">中国</option>
+				<option value="九州">九州</option>
+				<option value="沖縄">沖縄</option>
+			</select>
+			<div th:if="${#fields.hasErrors('area')}" th:errors="*{area}" style="color: red;"></div>
+		</div>
+
+		<!-- ジャンル -->
+		<div>
+			<label for="genre">ジャンル</label><br>
+			<select id="genre" th:field="*{genre}">
+				<option value="">選択してください</option>
+				<option value="その他">その他</option>
+				<option value="和食・日本料理">和食・日本料理</option>
+				<option value="洋食・西洋料理">洋食・西洋料理</option>
+				<option value="中華">中華</option>
+				<option value="アジア・エスニック">アジア・エスニック</option>
+				<option value="居酒屋・バー">居酒屋・バー</option>
+				<option value="カフェ">カフェ</option>
+			</select>
+			<div th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}" style="color: red;"></div>
+		</div>
+
+		<!-- 本文 -->
+		<div>
+			<label for="text">本文</label><br>
+			<textarea id="text" th:field="*{text}" placeholder="感想を入力してください"></textarea>
+			<div th:if="${#fields.hasErrors('text')}" th:errors="*{text}" style="color: red;"></div>
+		</div>
+
+		<!-- 写真（現在はURL/パス文字列の入力形式） -->
+		<div>
+			<label for="imageFile">写真</label><br>
+			<!-- 編集時など、すでに画像がある場合はプレビュー表示 -->
+			<div th:if="${postForm.image_url != null and !postForm.image_url.isEmpty()}">
+				<img th:src="@{${postForm.image_url}}" alt="登録済み画像" style="max-width: 200px;"><br>
+			</div>
+			<input type="file" id="imageFile" th:field="*{imageFile}" accept="image/jpeg,image/png">
+			<!-- 画像形式の不正や画像保存失敗時のエラーメッセージ -->
+			<div th:if="${#fields.hasErrors('imageFile')}" th:errors="*{imageFile}" style="color: red;">
+			</div>
+		</div>
+
+		<!-- 評価（1〜5のラジオボタン） -->
+		<div>
+			<label>評価</label><br>
+			<label><input type="radio" th:field="*{evaluation}" value="1"> 1</label>
+			<label><input type="radio" th:field="*{evaluation}" value="2"> 2</label>
+			<label><input type="radio" th:field="*{evaluation}" value="3"> 3</label>
+			<label><input type="radio" th:field="*{evaluation}" value="4"> 4</label>
+			<label><input type="radio" th:field="*{evaluation}" value="5"> 5</label>
+			<div th:if="${#fields.hasErrors('evaluation')}" th:errors="*{evaluation}" style="color: red;"></div>
+		</div>
+
+		<!-- ボタン -->
+		<div>
+			<button type="submit">送信</button>
+			<button type="button" th:onclick="|location.href='@{/top}'|">取り消し</button>
+		</div>
+
+	</form>
+
+</body>
+
+</html>

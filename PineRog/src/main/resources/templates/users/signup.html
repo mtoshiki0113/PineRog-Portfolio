@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title>新規登録画面</title>
+	<style>
+		body {
+			/*背景色*/
+			background-color: #F5F5DC;
+			font-family: sans-serif;
+			margin: 0;
+			padding: 30px 15px;
+			color: #333;
+		}
+
+		h1 {
+			text-align: center;
+			font-size: 24px;
+			margin-bottom: 20px;
+		}
+
+		/* フォーム全体の白いカード枠 */
+		.signup-form {
+			max-width: 500px;
+			margin: 0 auto;
+			background-color: #ffffff;
+			padding: 30px;
+			border-radius: 10px;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+		}
+
+		/* 各項目のまとまり */
+		.form-group {
+			margin-bottom: 20px;
+		}
+
+		/* 項目名（タイトル、店舗名など） */
+		.form-label {
+			display: block;
+			font-weight: bold;
+			margin-bottom: 6px;
+		}
+
+		/* テキスト入力・プルダウン・本文欄の共通デザイン */
+		input[type="text"],
+		select,
+		textarea {
+			width: 100%;
+			padding: 10px;
+			border: 1px solid #ccc;
+			border-radius: 5px;
+			box-sizing: border-box;
+			font-size: 15px;
+		}
+
+		/* ボタンを並べるエリア */
+		.button-area {
+			text-align: center;
+			margin-top: 30px;
+		}
+
+		/* 送信ボタン */
+		input[type="submit"] {
+			background-color: #ff7f50;
+			/* オレンジ系（お好みで変更可） */
+			color: white;
+			border: none;
+			padding: 12px 35px;
+			font-size: 16px;
+			font-weight: bold;
+			border-radius: 5px;
+			cursor: pointer;
+			margin-right: 10px;
+		}
+
+		/* 取り消しボタン */
+		input[type="reset"] {
+			background-color: #e0e0e0;
+			color: #333;
+			border: none;
+			padding: 12px 25px;
+			font-size: 16px;
+			border-radius: 5px;
+			cursor: pointer;
+		}
+
+		input[type="password"],
+		select,
+		textarea {
+			width: 100%;
+			padding: 10px;
+			border: 1px solid #ccc;
+			border-radius: 5px;
+			box-sizing: border-box;
+			font-size: 15px;
+		}
+	</style>
+</head>
+
+<body>
+	<div th:replace="~{commonheader :: header}"></div>
+	<!-- タイトル：登録 -->
+	<h1>新規登録</h1>
+	<form class="signup-form" th:action="@{/users/create}" th:object="${loginForm}" method="post">
+		<div>
+			<label for="username">ユーザー名</label>
+			<input type="text" th:field="*{username}" placeholder="英字始まりで半角英数字12文字以内"><br>
+			<!--ユーザー名のエラー表示-->
+			<p th:if="${#fields.hasErrors('username')}" th:errors="*{username}" style="color:red;"></p>
+
+			<label for="password">パスワード</label>
+			<input type="password" th:field="*{password}" placeholder="半角英数字混在で8～12文字以内">
+			<!--パスワードのエラー表示-->
+			<p th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color:red;"></p>
+
+		</div>
+		<!--ユーザー名の重複エラー-->
+		<p th:if="${error}" th:text="${error}" style="color:red;"></p>
+		<input type="submit" value="登録">
+	</form>
+
+</body>
+
+</html>

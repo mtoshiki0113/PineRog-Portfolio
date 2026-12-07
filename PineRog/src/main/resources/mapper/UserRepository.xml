@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.pinerog.mapper.UserRepository">
+
+	<!-- 【insert】データベースに追加する情報をSQLに定義 -->
+	<insert id="insertToUser">
+		INSERT INTO users(username, password)
+		VALUES
+		(#{username},#{password})
+	</insert>
+
+	<select id="findByUsername"
+		resultType="com.example.pinerog.entity.User">
+		SELECT * FROM users WHERE username = #{username}
+	</select>
+
+	<select id="findById"
+		resultType="com.example.pinerog.entity.User">
+		SELECT * FROM users WHERE id = #{id}
+	</select>
+
+	<!-- 自分の投稿を取得（新しい順） -->
+	<select id="findByUserId"
+		resultType="com.example.pinerog.entity.Post">
+		SELECT postid AS postId,
+		id AS userId,
+		title,text,area,genre,shop,evaluation,
+		image_url AS imageUrl,
+		created_at::date AS "createdAt"
+		FROM post
+		WHERE id = #{userId}
+		ORDER BY created_at DESC, postid DESC
+	</select>
+
+	<!-- 自分のコメントを取得（新しい順） -->
+	<select id="findCommentsByUserId"
+		resultType="com.example.pinerog.entity.Comment">
+		SELECT c.commentid,
+		c.id,
+		c.postid,
+		c.comment,
+		c.created_at::date AS "createdAt",
+		p.title AS "postTitle",
+		p.image_url AS "postImageUrl"
+		FROM comment c
+		JOIN post p
+		ON c.postid=p.postid
+		WHERE c.id
+		= #{userId}
+		ORDER BY c.created_at DESC, c.commentid DESC
+	</select>
+
+	<!-- 投稿件数取得 -->
+	<select id="countPostsByUserId" resultType="long">
+		SELECT COUNT(*)
+		FROM
+		post
+		WHERE id = #{userId}
+	</select>
+
+	<!-- コメント件数取得 -->
+	<select id="countCommentsByUserId" resultType="long">
+		SELECT COUNT(*)
+		FROM comment
+		WHERE id = #{userId}
+	</select>
+
+</mapper>

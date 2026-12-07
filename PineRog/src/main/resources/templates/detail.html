@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title>食レポ詳細画面</title>
+	<style>
+		body {
+			background-color: #F5F5DC;
+			color: #333;
+			font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+			line-height: 1.6;
+			margin: 0;
+			padding: 24px 16px;
+		}
+
+		.container {
+			max-width: 760px;
+			margin: 0 auto;
+		}
+
+		h1 {
+			font-size: 1.2rem;
+			margin: 0 0 16px 0;
+		}
+
+		/* 口コミ */
+		.review-card {
+			background-color: #ffffff;
+			border: 1px solid #e6e6e0;
+			border-radius: 6px;
+			padding: 28px 32px;
+			box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+		}
+
+		/* 店舗名・エリア・ジャンル */
+		.shop-info {
+			border-bottom: 1px solid #eeeeee;
+			padding-bottom: 16px;
+			margin-bottom: 16px;
+		}
+
+		.shop-name p {
+			font-size: 1.5rem;
+			font-weight: bold;
+			color: #131313;
+			margin: 0 0 8px 0;
+		}
+
+		.shop-meta {
+			display: flex;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+
+		.meta-item {
+			display: flex;
+			align-items: center;
+			background-color: #f2f2ed;
+			border: 1px solid #e0e0d8;
+			border-radius: 4px;
+			padding: 3px 10px;
+			font-size: 0.85rem;
+			color: #555555;
+		}
+
+		.meta-item p {
+			margin: 0;
+		}
+
+		/* 評価 */
+		.rating-area {
+			display: flex;
+			align-items: baseline;
+			gap: 10px;
+			padding-bottom: 14px;
+			margin-bottom: 18px;
+			border-bottom: 1px dashed #e6e6e0;
+		}
+
+		.rating-label {
+			font-size: 0.9rem;
+			font-weight: bold;
+			color: #666666;
+		}
+
+		.rating-value {
+			margin: 0;
+			font-size: 1.1rem;
+			color: #888888;
+		}
+
+		.rating-value span {
+			font-size: 1.4rem;
+			font-weight: bold;
+			color: #e60012;
+		}
+
+		/* タイトル*/
+		.title-area p {
+			font-size: 1.2rem;
+			font-weight: bold;
+			color: #222222;
+			margin: 0 0 16px 0;
+			padding-left: 12px;
+			border-left: 4px solid #ff9600;
+		}
+
+		/*投稿者・投稿日*/
+		.post-info {
+			display: flex;
+			gap: 8px;
+			font-size: 0.85rem;
+			color: #666;
+			margin-bottom: 16px;
+		}
+
+		/* 本文 */
+		.text-area p {
+			font-size: 1rem;
+			color: #333333;
+			white-space: pre-wrap;
+			overflow-wrap: anywhere;
+			line-height: 1.8;
+			margin: 0 0 24px 0;
+		}
+
+		/* 写真 */
+		.photo-area {
+			padding-top: 20px;
+			border-top: 1px solid #eeeeee;
+		}
+
+		.photo-area img {
+			max-width: 400px;
+			width: 100%;
+			height: auto;
+			border-radius: 4px;
+			border: 1px solid #e6e6e0;
+			display: block;
+		}
+
+		/* 下部ボタンエリア */
+		.action-area {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-top: 24px;
+		}
+
+		.owner-buttons {
+			display: flex;
+			gap: 10px;
+		}
+
+		.btn {
+			display: inline-block;
+			padding: 9px 18px;
+			font-size: 0.9rem;
+			font-weight: bold;
+			text-decoration: none;
+			border-radius: 4px;
+			cursor: pointer;
+			border: 1px solid transparent;
+			font-family: inherit;
+		}
+
+		.btn:hover {
+			opacity: 0.85;
+		}
+
+		.btn-back {
+			background-color: #ffffff;
+			color: #555555;
+			border-color: #cccccc;
+		}
+
+		.btn-edit {
+			background-color: #ff9600;
+			color: #ffffff;
+		}
+
+		.btn-delete {
+			background-color: #ffffff;
+			color: #d9534f;
+			border-color: #d9534f;
+		}
+	</style>
+</head>
+
+<body>
+	<div th:replace="~{commonheader :: header}"></div>
+	<div class="container">
+		<h1>食レポ詳細</h1>
+
+		<div class="review-card">
+			<!-- 店舗名・エリア・ジャンル-->
+			<div class="shop-info">
+				<div class="shop-name">
+					<p th:text="${post.shop}">サンプル店舗</p>
+				</div>
+				<div class="shop-meta">
+					<div class="meta-item">
+						<span class="meta-label">エリア：</span>
+						<p th:text="${post.area}">関東</p>
+					</div>
+					<div class="meta-item">
+						<span class="meta-label">ジャンル：</span>
+						<p th:text="${post.genre}">和食・日本料理</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 評価 -->
+			<div class="rating-area">
+				<span class="rating-label">評価</span>
+				<p class="rating-value"><span th:text="${post.evaluation}">5</span> / 5</p>
+			</div>
+
+			<!-- タイトル -->
+			<div class="title-area">
+				<p th:text="${post.title}">サンプルタイトル</p>
+			</div>
+			
+			<!--投稿者・投稿日-->
+			<div class="post-info">
+				<span>投稿者:</span>
+				<span th:text="${post.username}"></span>
+
+				<span>投稿日:</span>
+				<span th:text="${post.createdAt}"></span>
+			</div>
+			
+			<!-- 本文 -->
+			<div class="text-area">
+				<p th:text="${post.text}">ここに感想の本文が表示されます。</p>
+			</div>
+
+
+			<!-- 写真 -->
+			<div class="photo-area" th:if="${post.imageUrl != null and !post.imageUrl.isEmpty()}">
+				<img th:src="@{${post.imageUrl}}" alt="投稿画像">
+			</div>
+		</div>
+
+		<!-- 操作ボタン（本人のみ編集・削除を表示） -->
+		<div class="action-area">
+			<!--           <a th:href="@{/posts}" class="btn btn-back">一覧へ戻る</a> -->
+
+			<div class="owner-buttons" th:if="${loginUserId != null and loginUserId == post.userId}">
+				<a th:href="@{/posts/edit/{id}(id=${post.postId})}" class="btn btn-edit">編集する</a>
+
+				<form th:action="@{/posts/delete/{id}(id=${post.postId})}" method="post" style="display: inline;">
+					<button type="submit" class="btn btn-delete" onclick="return confirm('本当に削除しますか？');">削除する</button>
+				</form>
+			</div>
+		</div>
+		<!-- コメント欄 -->
+		<div th:replace="~{fragments/comment :: commentSection}"></div>
+	</div>
+</body>
+
+</html>

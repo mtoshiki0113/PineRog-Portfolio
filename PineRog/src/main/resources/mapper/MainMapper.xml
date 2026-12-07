@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.pinerog.mapper.MainMapper">
+
+	<!--フリーワード・エリア・ジャンル・評価検索 -->
+	<select id="searchAll" resultType="map">
+
+		SELECT *
+		FROM post
+
+		<where>
+			<!-- フリーワード検索 -->
+			<if test="freeword != null and freeword != '' ">
+				AND (
+				STRPOS(LOWER(title), LOWER(#{freeword})) > 0
+				OR
+				STRPOS(LOWER(text), LOWER(#{freeword})) > 0
+				OR STRPOS(LOWER(shop),
+				LOWER(#{freeword})) > 0
+				)
+			</if>
+
+			<!-- エリア検索 -->
+			<if test="area !=null and area != ''">
+				AND area = #{area}
+			</if>
+
+			<!-- ジャンル検索 -->
+			<if test="genre != null and genre != '' ">
+				AND genre = #{genre}
+			</if>
+
+			<!-- 評価検索 -->
+			<if test="rating != null and rating != ''">
+				AND evaluation >= CAST(#{rating} AS INTEGER)
+			</if>
+		</where>
+
+		<!-- 検索結果の並び替え -->
+		ORDER BY
+		<choose>
+			<when test="evaluationSort == 'ASC'">
+				evaluation ASC, update_at DESC, created_at DESC, postid DESC
+			</when>
+			<when test="evaluationSort == 'DESC'">
+				evaluation DESC, update_at DESC, created_at DESC, postid DESC
+			</when>
+			<otherwise>
+				update_at DESC, created_at DESC, postid DESC
+			</otherwise>
+		</choose>
+
+	</select>
+
+	<!-- TOP画面：ランダムに食レポを3件取得 -->
+	<select id="selectRandomReviews" resultType="map">
+
+		SELECT *
+		FROM post
+		ORDER BY RANDOM()
+		LIMIT 3;
+
+	</select>
+
+</mapper>

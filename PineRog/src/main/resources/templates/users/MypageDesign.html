@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>松ログ｜マイページ</title>
+
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			/*背景色*/
+			background-color: #F5F5DC;
+			font-family: sans-serif;
+			margin: 0;
+			padding: 30px 15px;
+			color: #333;
+
+			/*文字の大きさ*/
+			font-size: 18px;
+		}
+
+
+		/* フォーム全体の白いカード枠 */
+		.mypage {
+			background-color: #ffffff;
+			border: 1px solid #e6e6e0;
+			border-radius: 6px;
+			padding: 28px 32px;
+			box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+			/*横幅を調整*/
+			max-width: 700px;
+			width: 100%;
+
+			/* 中央に配置 */
+			margin: 0 auto;
+		}
+
+
+		/* プロフィール */
+		.profile {
+			padding: 30px 20px;
+			text-align: center;
+			border-bottom: 1px solid #ddd;
+		}
+
+		/* プロフィール名 */
+		.profile-name {
+			font-size: 22px;
+			font-weight: bold;
+			text-align: center;
+		}
+
+		/* プロフィールコメント */
+		.profile-comment {
+			margin-top: 20px;
+			line-height: 1.7;
+		}
+
+		/* 投稿・コメント件数 */
+		.profile-count {
+			display: flex;
+			justify-content: center;
+			gap: 20px;
+			margin-top: 10px;
+		}
+
+		.count-item {
+			font-size: 14px;
+		}
+
+		.count-number {
+			font-weight: bold;
+			font-size: 18px;
+		}
+
+		/* タブメニュー */
+		.tab-menu {
+			display: flex;
+			border-bottom: 1px solid #ddd;
+		}
+
+		.tab-menu a {
+			flex: 1;
+			padding: 15px;
+			text-align: center;
+			text-decoration: none;
+			color: #555;
+			font-weight: bold;
+		}
+
+		.tab-menu a:hover {
+			background-color: #f5f5f5;
+		}
+
+		/* 選択中のタブ */
+		.tab-menu a.active {
+			color: #2698d6;
+			border-bottom: 3px solid #2698d6;
+		}
+
+		/* 投稿・コメント一覧 */
+		.content-list {
+			padding: 20px;
+		}
+
+		/* 投稿カード */
+		.post-item {
+			padding: 20px 0;
+			border-bottom: 1px solid #ddd;
+
+
+			/* 写真と情報を横並び */
+			display: flex;
+			align-items: flex-start;
+			gap: 20px;
+		}
+
+
+		.post-date {
+			font-size: 13px;
+			color: #888;
+			margin-top: 5px;
+		}
+
+		.post-text {
+			margin-top: 10px;
+			line-height: 1.7;
+		}
+
+		/* コメントカード */
+		.comment-item {
+			padding: 20px 0;
+			border-bottom: 1px solid #ddd;
+
+			/* 写真と情報を横並び */
+			display: flex;
+			align-items: flex-start;
+			gap: 20px;
+		}
+
+		/* コメント元の写真 */
+		.comment-post-info {
+			width: 200px;
+			flex-shrink: 0;
+		}
+
+		/* コメント情報 */
+		.comment-info {
+			flex: 1;
+			min-width: 0;
+			text-align: left;
+		}
+
+		/* コメント元のタイトル */
+		.post-title {
+			font-size: 18px;
+			font-weight: bold;
+			margin-top: 10px;
+			overflow-wrap: anywhere;
+		}
+
+		/* コメント日時 */
+		.comment-date {
+			font-size: 13px;
+			color: #888;
+			margin-top: 5px;
+		}
+
+		/* コメント本文 */
+		.comment-text {
+			margin-top: 10px;
+			line-height: 1.7;
+			overflow-wrap: anywhere;
+			white-space: pre-wrap;
+		}
+
+		/* 詳細リンク */
+		.detail-link {
+			display: inline-block;
+			margin-top: 10px;
+			color: #2698d6;
+			text-decoration: none;
+		}
+
+		/* データがない場合 */
+		.empty-message {
+			padding: 40px 10px;
+			text-align: center;
+			color: #888;
+		}
+
+		/* 写真 */
+		.photo-area {
+			padding-top: 20px;
+			border-top: 1px solid #eeeeee;
+		}
+
+		.post-img {
+			max-width: 200px;
+			width: 100%;
+			height: 200px;
+			object-fit: cover;
+			border-radius: 4px;
+			border: 1px solid #e6e6e0;
+			display: block;
+
+			/* 写真のサイズを維持 */
+			flex-shrink: 0;
+		}
+
+		/* 右側の投稿情報 */
+		.post-info {
+			flex: 1;
+			min-width: 0;
+		}
+	</style>
+</head>
+
+<body>
+	<div th:replace="~{commonheader :: header}"></div>
+	<main class="mypage">
+
+		<!-- プロフィール -->
+		<div class="profile">
+
+			<!-- ユーザー名 -->
+			<div class="profile-name" th:text="${loginUser.username}">
+				ユーザー名
+			</div>
+
+		</div>
+
+
+		<!-- タブメニュー -->
+		<div class="tab-menu">
+
+
+			<!-- 食レポ投稿タブ -->
+			<a th:href="@{/mypage(tab='posts')}" th:classappend="${tab == 'posts'} ? ' active' : ''">
+
+				食レポ投稿
+
+				<span class="count-number" th:text="${postCount} + '件'">0件</span>
+
+			</a>
+
+			<!-- コメントタブ -->
+			<a th:href="@{/mypage(tab='comments')}" th:classappend="${tab == 'comments'} ? ' active' : ''">
+
+				コメント
+
+				<span class="count-number" th:text="${commentCount} + '件'">0件</span>
+
+			</a>
+
+		</div>
+
+		<!-- 一覧表示 -->
+		<div class="content-list">
+
+			<!-- 投稿一覧 -->
+			<div th:if="${tab == 'posts'}">
+
+				<div th:each="post : ${posts}" class="post-item">
+
+
+
+					<!-- 投稿画像 -->
+					<img th:if="${post.imageUrl != null
+		                                  and !#strings.isEmpty(post.imageUrl)}" th:src="@{${post.imageUrl}}"
+						class="post-img" alt="食レポ画像">
+
+					<!-- 右側：投稿情報 -->
+					<div class="post-info">
+
+						<!-- 投稿タイトル -->
+						<div class="post-title" th:text="'タイトル:' + ${post.title}">
+							タイトル:投稿タイトル
+						</div>
+
+						<!-- 投稿ジャンル -->
+						<div class="post-genre">
+
+							<span th:text="'ジャンル:' + ${post.genre}">ジャンル名</span>
+						</div>
+
+						<!-- 投稿日 -->
+						<div class="post-date" th:if="${post.createdAt != null}"
+							th:text="'投稿日:' + ${#temporals.format(post.createdAt, 'yyyy/MM/dd')}">
+							投稿日:投稿日
+						</div>
+
+						<!-- 詳細画面へのリンク -->
+						<a th:href="@{/posts/{id}(id=${post.postId})}" class="detail-link">
+							詳細を見る
+						</a>
+
+					</div>
+
+				</div>
+
+				<!-- 投稿がない場合 -->
+				<div class="empty-message" th:if="${#lists.isEmpty(posts)}">
+
+					まだ投稿がありません。
+
+				</div>
+
+			</div>
+
+			<!-- コメント一覧 -->
+			<div th:if="${tab == 'comments'}">
+
+				<div th:each="comment : ${comments}" class="comment-item">
+
+					<!-- 左側：元の食レポ画像 -->
+					<div class="comment-post-info">
+
+						<img th:if="${comment.postImageUrl != null
+			                         and !#strings.isEmpty(comment.postImageUrl)}" th:src="@{${comment.postImageUrl}}"
+							class="post-img" alt="元の食レポ画像">
+
+					</div>
+
+					<!-- 右側：投稿元情報と自分のコメント -->
+					<div class="comment-info">
+
+						<!-- 投稿元のタイトル -->
+						<div class="post-title" th:text="'タイトル:' + ${comment.postTitle}">
+							投稿タイトル
+						</div>
+
+
+
+						<!-- 自分のコメント -->
+						<div class="comment-text" th:text="'コメント:' + ${comment.comment}">
+							コメント内容
+						</div>
+
+						<!-- コメント日時 -->
+						<div class="comment-date" th:if="${comment.createdAt != null}"
+							th:text="'コメント日時:' + ${#temporals.format(comment.createdAt, 'yyyy/MM/dd')}">
+							コメント日時
+						</div>
+
+						<!-- 投稿元の詳細リンク -->
+						<a th:href="@{/posts/{id}(id=${comment.postid})}" class="detail-link">
+							詳細を見る
+						</a>
+
+					</div>
+
+				</div>
+
+				<!-- コメントがない場合 -->
+				<div class="empty-message" th:if="${#lists.isEmpty(comments)}">
+
+					まだコメントがありません。
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</main>
+
+</body>
+
+</html>

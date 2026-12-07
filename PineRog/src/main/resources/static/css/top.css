@@ -1,0 +1,225 @@
+/*===================================
+   画面全体
+====================================*/
+
+body {
+	margin: 0;
+	padding: 0;
+	background-color: #F5F5DC;
+	color: #243b50;
+	font-family: "Meiryo", "Yu Gothic", sans-serif;
+	font-size: 14px;
+}
+
+.container {
+	max-width: 1120px;
+	margin: 0 auto;
+	padding: 20px;
+	box-sizing: border-box;
+}
+
+/*==================================
+	  メインタイトル部分
+==================================*/
+
+.hero {
+	background-color: #e5f0fa;
+	border-radius: 12px;
+	padding: 12px 25px;
+	margin: 10px 0 18px;
+	box-shadow: 0 2px 4px rgba(0,0, 0, 0.2);
+}
+
+.hero h2 {
+	font-size: 21px;
+	margin: 0 0 5px;
+	color: #29445e;
+}
+
+.hero p {
+	font-size: 12px;
+	color: #71808e;
+	margin: 0;
+}
+
+/**************************************
+　　検索フォーム
+**************************************/
+
+/*検索フォーム*/
+.search-area {
+	margin: 15px 0 20px;
+}
+
+/*5項目を横並びにする*/
+.search-area form {
+	display: grid;
+	grid-template-columns: 2fr 1fr 1fr 0.9fr 0.9fr;
+	gap: 12px;
+	align-items: end;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+/*各項目*/
+.search-item {
+	min-width: 0;
+}
+
+/*入力欄・プルダウン*/
+.search-item input[type="text"],
+.search-item select {
+	width: 100%;
+	height: 38px;
+	padding: 0 10px;
+	box-sizing: border-box;
+}
+
+/*検索ボタン*/
+.search-button-area {
+	min-width: 0;
+}
+
+.search-button {
+	width: 100%;
+	height: 38px;
+	padding: 0 10px;
+	border: none;
+	border-radius: 6px;
+	background-color: #28776d;
+	color: #ffffff;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.search-button:hover {
+	background-color: #1c5e55;
+}
+
+/*=========================================
+   検索結果・おすすめ見出し
+==========================================*/
+
+.result-area {
+	margin-top: 18px;
+}
+
+.result-area>h2,
+.result-area>h3 {
+	display: inline-block;
+	font-size: 17px;
+	margin: 0 12px 12px 5px;
+	color: #29445e;
+}
+
+/*==========================================
+   おすすめ一番(3列)
+==========================================*/
+
+.recommended-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin-top: 5px;
+}
+
+/*JavaScriptで作成するカード*/
+
+.report-card {
+	display: block;
+	text-decoration: none;
+	color: inherit;
+	border: 1px solid #d9e0e6;
+	border-radius: 22px;
+	overflow: hidden;
+	background-color: #ffffff;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+	cursor: pointer;
+	transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.report-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+}
+
+.report-card img {
+	width: 100%;
+	height: 140px;
+	object-fit: cover;
+	display: block;
+}
+
+.report-card-body {
+	padding: 12px;
+}
+
+.report-title {
+	font-size: 22px;
+	font-weight: bold;
+	margin: 0 0 6px;
+}
+
+.report-genre,
+.report-rating {
+	font-size: 13px;
+	margin: 4px 0;
+}
+
+/*==========================================
+    Thymeleafで表示するカード
+==========================================*/
+
+.post-card {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px
+}
+
+.restaurant-card {
+	min-width: 0;
+	border: 1px solid #d9e0e6;
+	border-radius: 22px;
+	background-color: #ffffff;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+	padding: 10px;
+	box-sizing: border-box;
+}
+
+.restaurant-info img {
+	width: 100%;
+	height: 130px;
+	object-fit: cover;
+	border: 1px solid #d9e0e6;
+	border-radius: 14px;
+	display: block;
+	margin-bottom: 10px;
+}
+
+.restaurant-info h4 {
+	font-size: 16px;
+	margin: 5px 0 8px;
+	color: #29445e;
+}
+
+.restaurant-info p {
+	font-size: 12px;
+	margin: 5px 0;
+	color: #71808e;
+}
+
+.restaurant-info form {
+	text-align: right;
+	margin-top: 10px;
+}
+
+.restaurant-info .search-button {
+	height: 32px;
+	background-color: #477eaf;
+	font-size: 12px;
+}
+
+
+.restaurant-info .search-button:hover {
+	background-color: #315f89;
+}
